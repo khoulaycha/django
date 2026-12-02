@@ -2,13 +2,15 @@ from django.db import models
 from AccountApp.models import Doctor, Patient
 from django.utils import timezone
 from django.core.exceptions import ValidationError
+from django.core.validators import FileExtensionValidator
 
 # Create your models here.
 class Appointment(models.Model):
     reason=models.TextField()
     prescription=models.FileField(
         blank=True,
-        upload_to='prescriptions/'
+        upload_to='prescriptions/',
+        validators=[FileExtensionValidator(allowed_extensions=['pdf'])]
     )
 
 
@@ -45,4 +47,4 @@ class Appointment(models.Model):
         ]
 
     def __str__(self):
-        return f"le rdv est pour la raison {self.reason}"
+        return f"RDV de {self.patient} avec Dr. {self.doctor.last_name} le {self.appointment_date.strftime('%d/%m/%Y %H:%M')}"

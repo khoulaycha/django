@@ -34,6 +34,9 @@ class Doctor(User):
         verbose_name_plural = "Doctors"
         verbose_name = "Doctor"
 
+    def __str__(self):
+        return f"Dr. {self.last_name} {self.first_name}"
+
 number_validator = RegexValidator(r'^\d{8}$', message='le numero de telephone doit contenir exactement 8 chiffres.')
 def validate_date_of_birth(v):
     if v > timezone.now().date():
@@ -42,13 +45,16 @@ def validate_date_of_birth(v):
 class Patient(User):
     national_id = models.CharField(max_length=8, unique=True,validators=[number_validator])
     phone = models.CharField(max_length=8,validators=[number_validator])
-    birth_date = models.DateField()
+    birth_date = models.DateField(validators=[validate_date_of_birth])
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
     
     class Meta:
         verbose_name_plural = "Patients"
         verbose_name = "Patient"
+
+    def __str__(self):
+        return f"{self.last_name} {self.first_name}"
 
 
 
